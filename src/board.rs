@@ -14,15 +14,15 @@ pub(crate) struct SelectedPiece {
 
 const HIGHLIGHT_TINT: Highlight<StandardMaterial> = Highlight {
     hovered: Some(HighlightKind::new_dynamic(|matl| StandardMaterial {
-        base_color: matl.base_color + Color::rgba_from_array([-0.2, -0.2, 0.4, 0.0]),
+        base_color: Color::srgb_from_array([-0.2, -0.2, 0.4]),
         ..matl.to_owned()
     })),
     pressed: Some(HighlightKind::new_dynamic(|matl| StandardMaterial {
-        base_color: matl.base_color + Color::rgba_from_array([-0.3, -0.3, 0.5, 0.0]),
+        base_color: Color::srgb_from_array([-0.3, -0.3, 0.5]),
         ..matl.to_owned()
     })),
     selected: Some(HighlightKind::new_dynamic(|matl| StandardMaterial {
-        base_color: matl.base_color + Color::rgba_from_array([-0.3, 0.2, -0.3, 0.0]),
+        base_color: Color::srgb_from_array([-0.3, 0.2, -0.3]),
         ..matl.to_owned()
     })),
 };
@@ -42,10 +42,7 @@ fn create_board(
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
     // Add meshes and materials
-    let mesh = meshes.add(Mesh::from(shape::Plane {
-        size: 1.,
-        subdivisions: 0,
-    }));
+    let mesh = meshes.add(Plane3d::default().mesh().size(1.0, 1.0));
 
     // Spawn 64 squares
     for i in 0..8 {
@@ -55,9 +52,9 @@ fn create_board(
                     mesh: mesh.clone(),
                     // Change material according to position to get alternating pattern
                     material: if (i + j + 1) % 2 == 0 {
-                        materials.add(Color::rgb(1., 0.9, 0.9))
+                        materials.add(Color::srgb(1., 0.9, 0.9))
                     } else {
-                        materials.add(Color::rgb(0., 0.1, 0.1))
+                        materials.add(Color::srgb(0., 0.1, 0.1))
                     },
                     transform: Transform::from_translation(Vec3::new(i as f32, 0., j as f32)),
                     ..Default::default()

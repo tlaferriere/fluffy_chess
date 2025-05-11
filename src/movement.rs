@@ -88,7 +88,7 @@ pub fn move_to_square(
                         PieceColor::Black => "Black",
                     }
                 );
-                exit.send(AppExit);
+                exit.send(AppExit::Success);
             }
             commands.entity(*other_entity).despawn_recursive()
         }
