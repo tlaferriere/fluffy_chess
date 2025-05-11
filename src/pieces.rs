@@ -1,20 +1,19 @@
 use crate::board::{SelectedPiece, SelectedSquare};
 use crate::movement::{AttemptMove, Piece, PieceColor, PieceType, PlayerTurn, Square};
-use bevy::math::vec4;
 use bevy::prelude::*;
 use bevy_mod_picking::prelude::*;
 
 const HIGHLIGHT_TINT: Highlight<StandardMaterial> = Highlight {
     hovered: Some(HighlightKind::new_dynamic(|matl| StandardMaterial {
-        base_color: matl.base_color + vec4(-0.2, -0.2, 0.4, 0.0),
+        base_color: matl.base_color + Color::rgba_from_array([-0.2, -0.2, 0.4, 0.0]),
         ..matl.to_owned()
     })),
     pressed: Some(HighlightKind::new_dynamic(|matl| StandardMaterial {
-        base_color: matl.base_color + vec4(-0.3, -0.3, 0.5, 0.0),
+        base_color: matl.base_color + Color::rgba_from_array([-0.3, -0.3, 0.5, 0.0]),
         ..matl.to_owned()
     })),
     selected: Some(HighlightKind::new_dynamic(|matl| StandardMaterial {
-        base_color: matl.base_color + vec4(-0.3, 0.2, -0.3, 0.0),
+        base_color: matl.base_color + Color::rgba_from_array([-0.3, 0.2, -0.3, 0.0]),
         ..matl.to_owned()
     })),
 };
@@ -51,8 +50,8 @@ fn create_pieces(
         asset_server.load("models/chess_kit/pieces.glb#Mesh7/Primitive0");
 
     // Add some materials
-    let white_material = materials.add(Color::rgb(1., 0.8, 0.8).into());
-    let black_material = materials.add(Color::rgb(0., 0.2, 0.2).into());
+    let white_material = materials.add(Color::rgb(1., 0.8, 0.8));
+    let black_material = materials.add(Color::rgb(0., 0.2, 0.2));
 
     let pieces_parent = commands.spawn((PbrBundle::default(),)).id();
 
