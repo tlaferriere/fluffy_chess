@@ -7,6 +7,9 @@ use board::*;
 mod movement;
 use movement::*;
 
+mod ui;
+use ui::*;
+
 use bevy::prelude::*;
 use bevy::time::Stopwatch;
 use bevy::window::WindowResolution;
@@ -30,6 +33,7 @@ fn main() {
             BoardPlugin,
             PiecesPlugin,
             MovementPlugin,
+            UIPlugin,
         ))
         .add_systems(Startup, setup)
         .run();
