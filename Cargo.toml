@@ -8,4 +8,3 @@ authors = ["Thomas Laferriere <t.laferriere@protonmail.com>"]
 
 [dependencies]
 bevy = "0.14"
-bevy_mod_picking = "0.20"
